@@ -1,0 +1,1509 @@
+
+/* ==========================================================
+   PROJETO TAG TABLET
+
+   Arquivo: tablet.css
+
+   FINALIDADE:
+   Controlar toda a aparência visual do sistema de retirada
+   de marmitas por meio de TAG NFC.
+
+   IDENTIDADE VISUAL:
+   - Marsala
+   - Off-white
+   - Branco
+
+   FONTE PRINCIPAL:
+   - Montserrat
+
+   IMPORTANTE:
+   Este arquivo contém apenas configurações visuais.
+   O funcionamento do leitor NFC e das chamadas da API
+   é controlado pelos arquivos JavaScript.
+   ========================================================== */
+
+
+/* ==========================================================
+   1. IMPORTAÇÃO DA FONTE
+
+   Importa a família Montserrat do Google Fonts.
+
+   Pesos disponíveis:
+   400 = Normal
+   500 = Médio
+   600 = Seminegrito
+   700 = Negrito
+   800 = Extranegrito
+
+   A fonte é utilizada em todo o sistema.
+   ========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+
+/* ==========================================================
+   2. VARIÁVEIS GLOBAIS DE CORES E SOMBRAS
+
+   O bloco :root armazena valores que podem ser reutilizados
+   em diferentes partes do CSS.
+
+   VANTAGEM:
+   Caso seja necessário mudar uma cor futuramente, basta
+   alterar sua variável aqui, sem precisar procurar todas
+   as ocorrências no arquivo.
+   ========================================================== */
+
+:root {
+
+    /* Cor principal da identidade visual */
+    --marsala: #8C2633;
+
+    /* Marsala mais escuro, utilizado em efeitos de destaque */
+    --marsala-escuro: #701B28;
+
+    /* Marsala mais claro, utilizado em detalhes */
+    --marsala-claro: #A63A48;
+
+    /* Marsala bem suave, utilizado em fundos selecionados */
+    --marsala-suave: #F8EDEF;
+
+
+    /* Cor de fundo principal da aplicação */
+    --fundo: #F5F3F2;
+
+    /* Branco utilizado em cartões e elementos */
+    --branco: #FFFFFF;
+
+
+    /* Cor padrão dos textos */
+    --texto: #292929;
+
+    /* Cor secundária para textos menos destacados */
+    --texto-secundario: #777777;
+
+
+    /* Cor padrão das bordas */
+    --borda: #E8E1E2;
+
+
+    /* Cor verde para possíveis indicações de sucesso */
+    --verde: #239764;
+
+
+    /* Sombra padrão dos cartões */
+    --sombra-card: 0 8px 24px rgba(50, 20, 25, 0.07);
+
+    /* Sombra utilizada quando o mouse passa sobre os cartões */
+    --sombra-card-hover: 0 14px 32px rgba(140, 38, 51, 0.14);
+}
+
+
+/* ==========================================================
+   3. CONFIGURAÇÕES GERAIS
+
+   Define configurações básicas para todos os elementos
+   da página.
+
+   box-sizing:
+   Faz com que largura e altura considerem também bordas
+   e espaçamentos internos.
+
+   margin e padding:
+   Removem os espaçamentos padrão do navegador.
+   ========================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* Define altura mínima para o documento e para o corpo */
+
+html,
+body {
+    min-height: 100%;
+}
+
+
+/* Configurações principais da página */
+
+body {
+
+    /* Define a fonte padrão */
+    font-family: 'Montserrat', sans-serif;
+
+    /* Define a cor de fundo */
+    background-color: var(--fundo);
+
+    /* Define a cor padrão dos textos */
+    color: var(--texto);
+
+    /* Melhora a suavização das fontes em navegadores WebKit */
+    -webkit-font-smoothing: antialiased;
+
+    /* Melhora a renderização dos textos */
+    text-rendering: optimizeLegibility;
+}
+
+
+/* ==========================================================
+   4. CONTAINER PRINCIPAL
+
+   Classe responsável por organizar todo o conteúdo da página.
+
+   width:
+   Ocupa toda a largura disponível.
+
+   min-height:
+   Garante que o container tenha pelo menos a altura da tela.
+
+   max-width:
+   Limita o crescimento da página em telas muito grandes.
+
+   margin:
+   Centraliza o container horizontalmente.
+
+   padding:
+   Define o espaçamento interno.
+
+   display: flex:
+   Organiza os elementos em um layout flexível.
+   ========================================================== */
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+
+    max-width: 1400px;
+    margin: 0 auto;
+
+    padding: 35px 50px 25px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* ==========================================================
+   5. CABEÇALHO
+
+   Área superior da página.
+
+   Contém o título principal, a identificação do sistema
+   e o subtítulo.
+   ========================================================== */
+
+.cabecalho {
+    width: 100%;
+
+    /* Centraliza os textos */
+    text-align: center;
+
+    /* Espaçamento inferior do cabeçalho */
+    margin-bottom: 35px;
+}
+
+
+/* ==========================================================
+   5.1. ÁREA DA LOGO DA EMPRESA
+
+   Organiza a imagem da empresa no centro da página.
+
+   display: flex:
+   Ativa o posicionamento flexível.
+
+   justify-content:
+   Centraliza horizontalmente.
+
+   align-items:
+   Centraliza verticalmente.
+   ========================================================== */
+
+.logo-empresa {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* Altura mínima reservada para a logo */
+    min-height: 80px;
+
+    /* Espaçamento abaixo da imagem */
+    margin-bottom: 12px;
+}
+
+
+/* Configura a imagem da logo da empresa */
+
+.logo-empresa img {
+
+    /* Limita a largura máxima da imagem */
+    max-width: 240px;
+
+    /* Limita a altura máxima da imagem */
+    max-height: 90px;
+
+    /* Mantém a proporção original da imagem */
+    object-fit: contain;
+}
+
+
+/* ==========================================================
+   5.2. TÍTULO PRINCIPAL
+
+   Configura o título principal apresentado no cabeçalho.
+   ========================================================== */
+
+.cabecalho h1 {
+
+    /* Tamanho da fonte */
+    font-size: 36px;
+
+    /* Peso da fonte */
+    font-weight: 800;
+
+    /* Ajuste do espaçamento entre letras */
+    letter-spacing: -1px;
+
+    /* Cor principal Marsala */
+    color: var(--marsala);
+
+    /* Espaçamento abaixo do título */
+    margin-bottom: 12px;
+}
+
+
+/* ==========================================================
+   5.3. SUBTÍTULO
+
+   Texto complementar apresentado abaixo do título.
+   ========================================================== */
+
+.subtitulo {
+    font-size: 18px;
+    font-weight: 500;
+
+    color: var(--texto-secundario);
+
+    /* Espaçamento vertical entre linhas */
+    line-height: 1.6;
+}
+
+
+/* ==========================================================
+   6. SELEÇÃO DOS RESTAURANTES
+
+   Organiza os cartões dos restaurantes na tela inicial.
+
+   display: grid:
+   Utiliza um sistema de grade.
+
+   grid-template-columns:
+   Divide o espaço em duas colunas de mesma proporção.
+
+   gap:
+   Define o espaço entre os cartões.
+   ========================================================== */
+
+.selecao-restaurantes {
+    width: 100%;
+    max-width: 1100px;
+
+    /* Centraliza a grade */
+    margin: 0 auto;
+
+    display: grid;
+
+    /* Cria duas colunas com tamanhos iguais */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    /* Espaçamento entre os cartões */
+    gap: 24px;
+}
+
+
+/* ==========================================================
+   7. CARDS DOS RESTAURANTES
+
+   Configura os botões utilizados para selecionar o restaurante.
+
+   Cada cartão pode apresentar:
+   - Logo do restaurante
+   - Número de identificação
+   - Nome do restaurante
+   - Texto de seleção
+
+   position: relative:
+   Permite posicionar elementos internos em relação ao cartão.
+
+   cursor: pointer:
+   Indica que o elemento pode ser clicado.
+   ========================================================== */
+
+.botao-restaurante {
+    position: relative;
+
+    /* Ocupa toda a largura disponível */
+    width: 100%;
+
+    /* Altura mínima do cartão */
+    min-height: 235px;
+
+    /* Espaçamento interno */
+    padding: 25px 20px;
+
+    /* Organização dos elementos internos */
+    display: flex;
+    flex-direction: column;
+
+    /* Centralização horizontal */
+    align-items: center;
+
+    /* Centralização vertical */
+    justify-content: center;
+
+    /* Espaçamento entre os elementos */
+    gap: 12px;
+
+    /* Fundo branco */
+    background-color: var(--branco);
+
+    /* Borda transparente inicial */
+    border: 2px solid transparent;
+
+    /* Arredondamento dos cantos */
+    border-radius: 22px;
+
+    /* Sombra padrão */
+    box-shadow: var(--sombra-card);
+
+    /* Fonte do botão */
+    font-family: 'Montserrat', sans-serif;
+
+    /* Cor do texto */
+    color: var(--texto);
+
+    /* Indica que o cartão é clicável */
+    cursor: pointer;
+
+    /* Transições suaves para efeitos visuais */
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+
+/* ==========================================================
+   7.1. EFEITO AO PASSAR O MOUSE
+
+   Quando o ponteiro passa sobre o cartão:
+   - O cartão sobe levemente.
+   - A borda recebe destaque Marsala.
+   - A sombra fica mais evidente.
+   ========================================================== */
+
+.botao-restaurante:hover {
+    transform: translateY(-4px);
+
+    border-color: var(--marsala-claro);
+
+    box-shadow: var(--sombra-card-hover);
+}
+
+
+/* ==========================================================
+   7.2. EFEITO AO PRESSIONAR
+
+   Quando o cartão é pressionado:
+   - Diminui levemente de tamanho.
+   - Recebe um fundo Marsala suave.
+   ========================================================== */
+
+.botao-restaurante:active {
+    transform: scale(0.97);
+
+    background-color: var(--marsala-suave);
+}
+
+
+/* ==========================================================
+   8. LOGOS DOS RESTAURANTES
+
+   Define o espaço reservado para as imagens dos restaurantes.
+
+   object-fit: contain:
+   Preserva a proporção da imagem sem cortá-la.
+   ========================================================== */
+
+.logo-restaurante {
+    width: 190px;
+    height: 125px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* Configuração das imagens dos restaurantes */
+
+.logo-restaurante img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+
+/* ==========================================================
+   9. NÚMERO DO RESTAURANTE
+
+   Configura a identificação numérica exibida no cartão.
+   ========================================================== */
+
+.numero-restaurante {
+    font-size: 15px;
+    font-weight: 800;
+
+    /* Espaçamento entre letras */
+    letter-spacing: 2px;
+
+    color: var(--marsala-claro);
+}
+
+
+/* ==========================================================
+   10. NOME DO RESTAURANTE
+
+   Configura o nome exibido nos cartões de seleção.
+   ========================================================== */
+
+.nome-restaurante {
+    font-size: 24px;
+    font-weight: 700;
+
+    color: var(--marsala);
+
+    /* Centraliza o nome */
+    text-align: center;
+}
+
+
+/* ==========================================================
+   11. TEXTO DE SELEÇÃO
+
+   Configura o texto complementar dos cartões.
+   ========================================================== */
+
+.texto-selecao {
+    font-size: 13px;
+    font-weight: 500;
+
+    color: var(--texto-secundario);
+}
+
+
+/* ==========================================================
+   12. ESTADO DE SELEÇÃO DO RESTAURANTE
+
+   Classe utilizada quando um restaurante está selecionado.
+
+   O JavaScript pode adicionar a classe "selecionado"
+   ao botão escolhido.
+
+   O cartão selecionado recebe:
+   - Borda Marsala.
+   - Fundo Marsala suave.
+   - Sombra de destaque.
+   ========================================================== */
+
+.botao-restaurante.selecionado {
+    border-color: var(--marsala);
+    background-color: var(--marsala-suave);
+
+    box-shadow: var(--sombra-card-hover);
+}
+
+
+/* ==========================================================
+   13. TELA DE LEITURA NFC
+
+   Área apresentada após a seleção do restaurante.
+
+   Centraliza os elementos da leitura NFC, como:
+   - Ícone NFC
+   - Instruções para aproximar a TAG
+   - Identificação do restaurante
+   - Mensagens de retorno
+   ========================================================== */
+
+.area-leitura {
+    width: 100%;
+    max-width: 1000px;
+
+    /* Centraliza horizontalmente */
+    margin: 0 auto;
+
+    /* Permite que a área ocupe o espaço disponível */
+    flex: 1;
+
+    /* Organização dos elementos */
+    display: flex;
+    flex-direction: column;
+
+    /* Centralização horizontal */
+    align-items: center;
+
+    /* Centralização vertical */
+    justify-content: center;
+
+    /* Centraliza os textos */
+    text-align: center;
+
+    /* Espaçamento interno */
+    padding: 25px;
+}
+
+
+/* ==========================================================
+   13.1. ELEMENTOS OCULTOS
+
+   Aplica display: none aos elementos que possuem:
+   - Atributo hidden
+   - Classe oculta
+
+   !important garante que a regra prevaleça sobre outras
+   declarações de display.
+   ========================================================== */
+
+[hidden],
+.oculta {
+    display: none !important;
+}
+
+
+/* ==========================================================
+   14. BOTÃO VOLTAR / TROCAR RESTAURANTE
+
+   Configura o botão utilizado para retornar à seleção
+   de restaurantes ou trocar o restaurante selecionado.
+   ========================================================== */
+
+.botao-voltar {
+
+    /* Largura mínima */
+    min-width: 290px;
+
+    /* Altura mínima */
+    min-height: 65px;
+
+    /* Espaçamento interno */
+    padding: 16px 28px;
+
+    /* Espaçamento inferior */
+    margin-bottom: 35px;
+
+    /* Fundo Marsala */
+    background-color: var(--marsala);
+
+    /* Texto branco */
+    color: var(--branco);
+
+    /* Remove a borda padrão */
+    border: none;
+
+    /* Arredonda os cantos */
+    border-radius: 14px;
+
+    /* Configuração da fonte */
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+
+    /* Indica que é clicável */
+    cursor: pointer;
+
+    /* Sombra do botão */
+    box-shadow: 0 5px 14px rgba(140, 38, 51, 0.20);
+
+    /* Transições dos efeitos */
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* Efeito visual ao passar o mouse sobre o botão */
+
+.botao-voltar:hover {
+
+    /* Escurece o Marsala */
+    background-color: var(--marsala-escuro);
+
+    /* Aumenta a sombra */
+    box-shadow: 0 8px 20px rgba(140, 38, 51, 0.25);
+}
+
+
+/* Efeito visual ao pressionar o botão */
+
+.botao-voltar:active {
+    transform: scale(0.97);
+}
+
+
+/* ==========================================================
+   15. ÍCONE NFC
+
+   Configura o círculo que apresenta a identificação NFC
+   na tela de leitura.
+
+   A animação pulsarNFC cria um efeito visual contínuo,
+   indicando que o sistema está aguardando a aproximação
+   de uma TAG.
+   ========================================================== */
+
+.icone-nfc {
+    width: 155px;
+    height: 155px;
+
+    /* Espaçamento inferior */
+    margin-bottom: 25px;
+
+    /* Centraliza o conteúdo */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* Transforma o elemento em um círculo */
+    border-radius: 50%;
+
+    /* Fundo Marsala */
+    background-color: var(--marsala);
+
+    /* Cor do conteúdo */
+    color: var(--branco);
+
+    /* Efeito de contorno suave */
+    box-shadow: 0 0 0 14px var(--marsala-suave);
+
+    /* Ativa a animação contínua */
+    animation: pulsarNFC 2s infinite ease-in-out;
+}
+
+
+/* Texto NFC dentro do círculo */
+
+.icone-nfc span {
+    font-size: 35px;
+    font-weight: 800;
+
+    /* Espaçamento entre letras */
+    letter-spacing: 3px;
+}
+
+
+/* ==========================================================
+   15.1. ANIMAÇÃO DO ÍCONE NFC
+
+   Define os movimentos da animação pulsarNFC.
+
+   0%:
+   Estado inicial do círculo.
+
+   50%:
+   O círculo aumenta levemente e sua sombra se expande.
+
+   100%:
+   Retorna ao tamanho e à sombra iniciais.
+
+   A animação é executada continuamente.
+   ========================================================== */
+
+@keyframes pulsarNFC {
+
+    /* Início da animação */
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 12px var(--marsala-suave);
+    }
+
+    /* Meio da animação */
+    50% {
+        transform: scale(1.04);
+        box-shadow: 0 0 0 22px rgba(140, 38, 51, 0.06);
+    }
+
+    /* Final da animação */
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 12px var(--marsala-suave);
+    }
+
+}
+
+
+/* ==========================================================
+   16. TÍTULO DA LEITURA NFC
+
+   Configura o título principal da tela de leitura.
+   ========================================================== */
+
+.area-leitura h2 {
+    font-size: 32px;
+    font-weight: 800;
+
+    color: var(--marsala);
+
+    /* Espaçamento abaixo do título */
+    margin-bottom: 15px;
+}
+
+
+/* ==========================================================
+   16.1. MENSAGEM DA NFC
+
+   Configura os parágrafos que são filhos diretos da
+   área de leitura.
+
+   Pode ser utilizado para instruções como:
+   "Aproxime sua TAG NFC".
+   ========================================================== */
+
+.area-leitura > p {
+    font-size: 18px;
+    font-weight: 500;
+
+    color: var(--texto-secundario);
+
+    /* Espaçamento entre linhas */
+    line-height: 1.6;
+}
+
+
+/* ==========================================================
+   17. RESTAURANTE SELECIONADO
+
+   Área responsável por apresentar a identificação do
+   restaurante escolhido pelo usuário.
+
+   Pode conter uma descrição e o nome do restaurante.
+   ========================================================== */
+
+.restaurante-escolhido {
+    width: 100%;
+    max-width: 450px;
+
+    /* Espaçamento externo superior */
+    margin-top: 30px;
+
+    /* Espaçamento interno */
+    padding: 25px;
+
+    /* Fundo branco */
+    background-color: var(--branco);
+
+    /* Borda e arredondamento */
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+
+    /* Sombra do cartão */
+    box-shadow: var(--sombra-card);
+}
+
+
+/* Texto complementar do restaurante */
+
+.restaurante-escolhido p {
+    font-size: 14px;
+    font-weight: 500;
+
+    color: var(--texto-secundario);
+
+    margin-bottom: 10px;
+}
+
+
+/* Nome do restaurante em destaque */
+
+.restaurante-escolhido strong {
+    display: block;
+
+    font-size: 25px;
+    font-weight: 800;
+
+    color: var(--marsala);
+}
+
+
+/* ==========================================================
+   18. ÁREA DE MENSAGENS
+
+   Espaço utilizado para apresentar os retornos do sistema.
+
+   Exemplos:
+   - Retirada registrada com sucesso.
+   - Funcionário não encontrado.
+   - TAG bloqueada.
+   - Retirada já realizada no dia.
+   - Erros de comunicação com a API.
+
+   Esta seção controla a aparência das mensagens exibidas
+   na tela, sem interferir na validação ou gravação dos dados.
+   ========================================================== */
+
+.area-mensagem {
+    width: 100%;
+
+    /* Espaçamento externo superior */
+    margin-top: 25px;
+
+    /* Espaçamento interno */
+    padding: 15px;
+
+    /* Centraliza as mensagens */
+    text-align: center;
+}
+
+
+/* ==========================================================
+   18.1. TEXTO DAS MENSAGENS
+
+   Configura os parágrafos dentro da área de mensagens.
+
+   Inclui textos de sucesso, avisos e erros, desde que
+   estejam dentro do elemento com classe area-mensagem.
+   ========================================================== */
+
+.area-mensagem p {
+
+    /* Tamanho atual da fonte */
+    font-size: 29px;
+
+    /* Peso da fonte */
+    font-weight: 500;
+
+    /* Cor secundária do texto */
+    color: var(--texto-secundario);
+
+    /* Espaçamento entre linhas */
+    line-height: 1.6;
+}
+
+
+/* ==========================================================
+   19. RODAPÉ
+
+   Área inferior da página.
+
+   Pode apresentar informações institucionais ou
+   identificação do sistema.
+   ========================================================== */
+
+.rodape {
+    width: 100%;
+
+    /* Empurra o rodapé para a parte inferior do flex container */
+    margin-top: auto;
+
+    /* Espaçamento acima do conteúdo */
+    padding-top: 25px;
+
+    /* Centraliza o conteúdo */
+    text-align: center;
+}
+
+
+/* Texto do rodapé */
+
+.rodape p {
+    font-size: 12px;
+    font-weight: 500;
+
+    /* Cor cinza */
+    color: #999999;
+
+    /* Espaçamento entre letras */
+    letter-spacing: 0.5px;
+}
+
+
+/* ==========================================================
+   20. RESPONSIVIDADE PARA TABLETS E TELAS MENORES
+
+   Media query:
+   Aplica as configurações abaixo quando a largura da tela
+   for de até 800 pixels.
+
+   Objetivo:
+   Adaptar o sistema a telas menores, preservando a
+   organização dos elementos.
+   ========================================================== */
+
+@media (max-width: 800px) {
+
+    /* Reduz os espaçamentos do container */
+    .container {
+        padding: 25px 30px 20px;
+    }
+
+    /* Reduz o tamanho do título principal */
+    .cabecalho h1 {
+        font-size: 30px;
+    }
+
+    /* Reduz o tamanho do subtítulo */
+    .subtitulo {
+        font-size: 16px;
+    }
+
+    /* Reduz o espaço entre os cartões */
+    .selecao-restaurantes {
+        gap: 18px;
+    }
+
+    /* Ajusta altura e espaçamento dos cartões */
+    .botao-restaurante {
+        min-height: 210px;
+        padding: 20px 15px;
+    }
+
+    /* Reduz o tamanho do nome dos restaurantes */
+    .nome-restaurante {
+        font-size: 21px;
+    }
+
+}
+
+
+/* ==========================================================
+   21. RESPONSIVIDADE PARA CELULARES E TELAS ESTREITAS
+
+   Media query:
+   Aplica as configurações abaixo quando a largura da tela
+   for de até 550 pixels.
+
+   Objetivo:
+   Adaptar o sistema a dispositivos com telas estreitas.
+
+   Nesta condição:
+   - Os restaurantes passam a aparecer em uma coluna.
+   - As imagens ficam menores.
+   - Os botões ocupam melhor o espaço disponível.
+   - Os textos são ajustados.
+   ========================================================== */
+
+@media (max-width: 550px) {
+
+    /* Reduz o espaçamento externo da página */
+    .container {
+        padding: 20px 16px;
+    }
+
+    /* Ajusta o espaço inferior do cabeçalho */
+    .cabecalho {
+        margin-bottom: 25px;
+    }
+
+    /* Reduz a altura reservada para a logo */
+    .logo-empresa {
+        min-height: 60px;
+    }
+
+    /* Redimensiona a logo da empresa */
+    .logo-empresa img {
+        max-width: 180px;
+        max-height: 70px;
+    }
+
+    /* Reduz o título principal */
+    .cabecalho h1 {
+        font-size: 26px;
+    }
+
+    /* Reduz o subtítulo */
+    .subtitulo {
+        font-size: 14px;
+    }
+
+    /* Organiza os restaurantes em apenas uma coluna */
+    .selecao-restaurantes {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    /* Ajusta os cartões dos restaurantes */
+    .botao-restaurante {
+        min-height: 180px;
+        border-radius: 18px;
+    }
+
+    /* Redimensiona a área das logos */
+    .logo-restaurante {
+        width: 120px;
+        height: 75px;
+    }
+
+    /* Reduz o nome dos restaurantes */
+    .nome-restaurante {
+        font-size: 20px;
+    }
+
+    /* Reduz o texto complementar */
+    .texto-selecao {
+        font-size: 12px;
+    }
+
+    /* Ajusta o botão de voltar */
+    .botao-voltar {
+        width: 100%;
+        min-width: unset;
+        min-height: 60px;
+
+        font-size: 16px;
+    }
+
+    /* Redimensiona o círculo NFC */
+    .icone-nfc {
+        width: 125px;
+        height: 125px;
+    }
+
+    /* Ajusta o texto dentro do círculo NFC */
+    .icone-nfc span {
+        font-size: 29px;
+    }
+
+    /* Reduz o título da tela de leitura */
+    .area-leitura h2 {
+        font-size: 25px;
+    }
+
+    /* Reduz o texto de instrução NFC */
+    .area-leitura > p {
+        font-size: 15px;
+    }
+
+    /* Reduz o nome do restaurante selecionado */
+    .restaurante-escolhido strong {
+        font-size: 21px;
+    }
+
+    /* Reduz o texto do rodapé */
+    .rodape p {
+        font-size: 11px;
+    }
+
+}
+
+
+/* ==========================================================
+   22. RESPONSIVIDADE PARA TELAS COM POUCA ALTURA
+
+   Media query:
+   Aplica as configurações quando:
+   - A altura da tela é de até 700 pixels.
+   - A largura da tela é de pelo menos 551 pixels.
+
+   Objetivo:
+   Evitar que os elementos ocupem espaço vertical excessivo
+   em monitores ou tablets com pouca altura disponível.
+
+   Os elementos são compactados para facilitar a visualização
+   de toda a interface.
+   ========================================================== */
+
+@media (max-height: 700px) and (min-width: 551px) {
+
+    /* Reduz o espaçamento vertical do container */
+    .container {
+        padding-top: 18px;
+        padding-bottom: 15px;
+    }
+
+    /* Reduz o espaço abaixo do cabeçalho */
+    .cabecalho {
+        margin-bottom: 18px;
+    }
+
+    /* Reduz a altura reservada para a logo */
+    .logo-empresa {
+        min-height: 55px;
+        margin-bottom: 5px;
+    }
+
+    /* Limita a altura da imagem da empresa */
+    .logo-empresa img {
+        max-height: 60px;
+    }
+
+    /* Reduz o título principal */
+    .cabecalho h1 {
+        font-size: 29px;
+        margin-bottom: 8px;
+    }
+
+    /* Compacta os cartões dos restaurantes */
+    .botao-restaurante {
+        min-height: 185px;
+        padding: 15px;
+    }
+
+    /* Reduz a altura das logos dos restaurantes */
+    .logo-restaurante {
+        height: 70px;
+    }
+
+    /* Reduz o espaçamento interno da área de leitura */
+    .area-leitura {
+        padding: 10px;
+    }
+
+    /* Compacta o botão de voltar */
+    .botao-voltar {
+        min-height: 55px;
+        margin-bottom: 20px;
+    }
+
+    /* Redimensiona o ícone NFC */
+    .icone-nfc {
+        width: 115px;
+        height: 115px;
+        margin-bottom: 18px;
+    }
+
+    /* Ajusta o título da leitura */
+    .area-leitura h2 {
+        font-size: 27px;
+    }
+
+    /* Reduz os espaçamentos do cartão do restaurante */
+    .restaurante-escolhido {
+        margin-top: 20px;
+        padding: 18px;
+    }
+
+    /* Reduz o espaçamento superior do rodapé */
+    .rodape {
+        padding-top: 12px;
+    }
+
+}
+
+
+/* ==========================================================
+   23. IDENTIFICAÇÃO DO RESTAURANTE
+
+   Classe utilizada para destacar o restaurante selecionado.
+
+   Pode apresentar:
+   - Identificação textual.
+   - Nome do restaurante.
+   - Logo do restaurante.
+
+   Esta classe é independente dos cartões da tela inicial.
+   ========================================================== */
+
+.identificacao-restaurante {
+
+    /* Ocupa toda a largura disponível */
+    width: 100%;
+
+    /* Centraliza o conteúdo */
+    text-align: center;
+
+    /* Espaçamento externo e centralização */
+    margin: 25px auto;
+}
+
+
+/* Texto de identificação do restaurante */
+
+.identificacao-restaurante p {
+
+    /* Cor Marsala */
+    color: #8C2633;
+
+    /* Tamanho da fonte */
+    font-size: 16px;
+
+    /* Peso da fonte */
+    font-weight: 700;
+
+    /* Espaçamento entre letras */
+    letter-spacing: 2px;
+
+    /* Espaçamento inferior */
+    margin-bottom: 10px;
+}
+
+
+/* Nome do restaurante em destaque */
+
+.identificacao-restaurante h2 {
+
+    color: #8C2633;
+
+    font-size: 32px;
+    font-weight: 700;
+
+    /* Remove a margem padrão */
+    margin: 0;
+}
+
+
+/* Imagem ou logo do restaurante */
+
+.identificacao-restaurante img {
+
+    /* Faz a imagem ocupar uma linha própria */
+    display: block;
+
+    /* Define dimensões da imagem */
+    width: 220px;
+    height: 130px;
+
+    /* Mantém a proporção da imagem */
+    object-fit: contain;
+
+    /* Centraliza a imagem e define espaçamentos */
+    margin: 15px auto 20px;
+}
+
+
+/* ==========================================================
+   24. CAMPO DE LEITURA NFC
+
+   Identificador: campoNFC
+
+   Este elemento é utilizado pelo JavaScript para receber
+   os caracteres enviados pelo leitor NFC que funciona
+   como teclado HID.
+
+   O campo permanece praticamente invisível para o usuário,
+   mas continua disponível para receber os dados da TAG.
+
+   IMPORTANTE:
+   Não remover ou tornar este campo visível sem verificar
+   antes o funcionamento do leitor e do JavaScript.
+   ========================================================== */
+
+#campoNFC {
+
+    /* Mantém o campo posicionado em relação à janela */
+    position: fixed;
+
+    /* Torna o campo transparente */
+    opacity: 0;
+
+    /* Reduz suas dimensões */
+    width: 1px;
+
+    /* Mantém altura mínima */
+    height: 1px;
+
+    /* Posiciona o campo no canto superior esquerdo */
+    top: 0;
+    left: 0;
+
+    /* Remove a borda */
+    border: none;
+
+    /* Remove espaçamentos internos */
+    padding: 0;
+
+    /* Remove espaçamentos externos */
+    margin: 0;
+
+    /* Coloca o elemento atrás dos demais */
+    z-index: -1;
+}
+
+
+/* ==========================================================
+   25. PADRONIZAÇÃO DO SUBMENU JACOMITE
+
+   Aplica configurações de fonte aos títulos e botões
+   que estiverem dentro do elemento submenu-jacomite.
+
+   O objetivo é manter a identidade visual do submenu
+   consistente com o restante do sistema.
+   ========================================================== */
+
+
+/* Define a família tipográfica dos títulos e botões */
+
+.submenu-jacomite h2,
+.submenu-jacomite button {
+    font-family: 'Montserrat', sans-serif;
+}
+
+
+/* Configuração do título do submenu */
+
+.submenu-jacomite h2 {
+    font-weight: 700;
+}
+
+
+/* Configuração dos botões do submenu */
+
+.submenu-jacomite button {
+    font-weight: 600;
+}
+
+
+/* ==========================================================
+   26. AJUSTE DA TELA DE LEITURA PARA TABLETS
+
+   Objetivo:
+   Manter a identificação do restaurante, o NFC e as
+   mensagens visíveis sem precisar rolar a tela.
+   ========================================================== */
+
+.container.modo-leitura {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 12px 25px;
+}
+
+/* Compacta o cabeçalho durante a leitura */
+.container.modo-leitura .cabecalho {
+    margin-bottom: 10px;
+}
+
+/* Reduz o espaço da logo da empresa */
+.container.modo-leitura .logo-empresa {
+    min-height: 45px;
+    margin-bottom: 4px;
+}
+
+.container.modo-leitura .logo-empresa img {
+    max-height: 48px;
+}
+
+/* Reduz o título principal */
+.container.modo-leitura .cabecalho h1 {
+    font-size: 25px;
+    margin-bottom: 4px;
+}
+
+/* Reduz o subtítulo */
+.container.modo-leitura .subtitulo {
+    font-size: 14px;
+}
+
+/* Organiza a área de leitura */
+.container.modo-leitura .area-leitura {
+    flex: 1;
+    padding: 8px;
+    justify-content: center;
+}
+
+/* Reduz o botão de voltar */
+.container.modo-leitura .botao-voltar {
+    min-height: 48px;
+    margin-bottom: 10px;
+    font-size: 15px;
+    transform: translateY(-50px);
+}
+
+/* Reduz o círculo NFC */
+.container.modo-leitura .icone-nfc {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 12px;
+}
+
+/* Reduz o texto NFC */
+.container.modo-leitura .icone-nfc span {
+    font-size: 27px;
+}
+
+/* Compacta a identificação do restaurante */
+.container.modo-leitura .identificacao-restaurante {
+    margin: 8px auto;
+}
+
+/* Ajusta a identificação textual */
+.container.modo-leitura .identificacao-restaurante p {
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+/* Reduz a logo do restaurante selecionado */
+.container.modo-leitura .identificacao-restaurante img {
+    width: 150px;
+    height: 85px;
+    margin: 5px auto 8px;
+}
+
+/* Ajusta o nome do restaurante */
+.container.modo-leitura .identificacao-restaurante h2 {
+    font-size: 25px;
+}
+
+/* Aproxima a mensagem da área de leitura */
+.container.modo-leitura .area-mensagem {
+    margin-top: 5px;
+    padding: 8px;
+}
+
+/* Ajusta o tamanho da mensagem */
+.container.modo-leitura .area-mensagem p {
+    font-size: 20px;
+    line-height: 1.4;
+}
+
+/* Compacta o rodapé */
+.container.modo-leitura .rodape {
+    padding-top: 8px;
+}
+
+/* RESTAURANTES FORA DO HORÁRIO */
+
+.botao-restaurante:disabled {
+    opacity: 0.45;
+    filter: grayscale(100%);
+    cursor: not-allowed;
+}
+
+.botao-restaurante.fora-horario {
+    position: relative;
+}
+
+.aviso-horario {
+    display: block;
+    margin-top: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #555;
+}
+
+
+/* ==========================================================
+   FIM DO ARQUIVO TABLET.CSS
+
+   RESUMO DAS RESPONSABILIDADES:
+
+   1. Importação e configuração da fonte.
+   2. Definição das cores da identidade visual.
+   3. Organização geral da página.
+   4. Cabeçalho e logo da empresa.
+   5. Seleção dos restaurantes.
+   6. Cartões e botões.
+   7. Tela de leitura NFC.
+   8. Identificação do restaurante.
+   9. Área de mensagens e avisos.
+   10. Rodapé.
+   11. Adaptação para tablets e celulares.
+   12. Campo invisível de recepção da TAG NFC.
+   13. Padronização do submenu Jacomite.
+
+   OBSERVAÇÃO:
+   Os comentários servem como documentação do CSS.
+   Eles não alteram a aparência nem o funcionamento da página.
+   ========================================================== */
