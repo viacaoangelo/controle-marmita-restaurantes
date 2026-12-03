@@ -1,0 +1,822 @@
+
+/* =========================================================
+   CONTROLE DE MARMITAS - VIAÇÃO SANTO ÂNGELO
+   Arquivo: style.css
+
+   Responsável pela aparência visual do sistema:
+   - Cores e identidade visual
+   - Cabeçalho
+   - Tela inicial
+   - Cartão de leitura NFC
+   - Animações
+   - Rodapé
+   - Botão de encerramento de sessão
+   - Responsividade para celulares e tablets
+========================================================= */
+
+
+/* =========================================================
+   1. VARIÁVEIS GLOBAIS
+   Define as cores utilizadas em todo o sistema.
+   Assim, é possível alterar a identidade visual
+   modificando apenas os valores abaixo.
+========================================================= */
+
+:root {
+    --marsala: #641e32;
+    --marsala-dark: #431322;
+    --marsala-light: #f7edf0;
+
+    --background: #f4f3f5;
+    --white: #ffffff;
+
+    --text: #29242a;
+    --muted: #858087;
+
+    --green: #238653;
+}
+
+
+/* =========================================================
+   2. RESET GLOBAL
+   Remove margens e espaçamentos padrão do navegador.
+   O box-sizing facilita o controle das dimensões.
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   3. CONFIGURAÇÕES DO DOCUMENTO
+   Define a fonte, cores e fundo principal da aplicação.
+========================================================= */
+
+body {
+    min-height: 100vh;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    color: var(--text);
+
+    background:
+        radial-gradient(circle at 50% 35%, #ffffff 0%, transparent 55%),
+        var(--background);
+}
+
+
+/* =========================================================
+   4. ESTRUTURA PRINCIPAL
+   Organiza a aplicação verticalmente:
+   cabeçalho, conteúdo principal e rodapé.
+========================================================= */
+
+.app {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =========================================================
+   5. CABEÇALHO
+   Área superior com a identificação da empresa,
+   nome do sistema e indicador de disponibilidade.
+========================================================= */
+
+.topbar {
+    height: 95px;
+    width: 100%;
+
+    padding: 0 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: var(--white);
+
+    border-bottom: 1px solid #eee9ec;
+}
+
+
+/* Agrupa a logo e as informações do sistema */
+
+.brand {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+}
+
+
+/* Identificação visual da empresa */
+
+.brand-logo {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--marsala);
+    color: var(--white);
+
+    border-radius: 13px;
+
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    box-shadow: 0 5px 12px rgba(100, 30, 50, 0.18);
+}
+
+
+/* Nome do sistema */
+
+.brand-info h1 {
+    font-size: 21px;
+    font-weight: 700;
+}
+
+
+/* Nome da empresa ou descrição abaixo do título */
+
+.brand-info span {
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   6. INDICADOR DE STATUS
+   Mostra que o sistema está disponível na tela inicial.
+========================================================= */
+
+.system-status {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 10px 16px;
+
+    background: #eff8f2;
+
+    border-radius: 30px;
+
+    color: var(--green);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* Pequeno círculo verde que representa o status */
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+
+    background: var(--green);
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 0 4px rgba(35, 134, 83, 0.10);
+}
+
+
+/* =========================================================
+   7. CONTEÚDO PRINCIPAL
+   Centraliza os elementos das telas do sistema.
+========================================================= */
+
+.main-content {
+    flex: 1;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 55px 20px;
+}
+
+
+/* =========================================================
+   8. TÍTULO DE BOAS-VINDAS
+   Utilizado na identificação do restaurante ou
+   na apresentação inicial do sistema.
+========================================================= */
+
+.welcome {
+    text-align: center;
+
+    max-width: 650px;
+
+    margin-bottom: 38px;
+}
+
+
+/* Identificação superior do título */
+
+.welcome-label {
+    display: inline-block;
+
+    color: var(--marsala);
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 13px;
+}
+
+
+/* Título principal da tela */
+
+.welcome h2 {
+    font-size: clamp(27px, 4vw, 36px);
+
+    font-weight: 750;
+
+    letter-spacing: -1px;
+}
+
+
+/* Texto descritivo abaixo do título */
+
+.welcome p {
+    max-width: 510px;
+
+    margin: 13px auto 0;
+
+    color: var(--muted);
+
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   9. CARTÃO DE LEITURA NFC
+   Cartão central da tela inicial, utilizado para
+   orientar o usuário a aproximar a identificação.
+========================================================= */
+
+.reader-card {
+    position: relative;
+
+    width: 100%;
+    max-width: 480px;
+
+    min-height: 390px;
+
+    padding: 42px 35px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    background: var(--white);
+
+    border: 1px solid #eee9ec;
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 15px 45px rgba(56, 31, 40, 0.07),
+        0 2px 8px rgba(56, 31, 40, 0.03);
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   10. ANIMAÇÃO DO LEITOR NFC
+   Círculo externo com efeito de pulsação.
+========================================================= */
+
+.reader-animation {
+    width: 145px;
+    height: 145px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 28px;
+
+    background: var(--marsala-light);
+
+    border-radius: 50%;
+
+    animation: pulse 2.5s infinite;
+}
+
+
+/* Círculo interno que envolve o símbolo NFC */
+
+.reader-circle {
+    width: 105px;
+    height: 105px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--white);
+
+    border-radius: 50%;
+
+    box-shadow: 0 5px 20px rgba(100, 30, 50, 0.09);
+}
+
+
+/* Área do símbolo NFC */
+
+.nfc-symbol {
+    width: 65px;
+    height: 65px;
+
+    color: var(--marsala);
+}
+
+
+/* Faz o desenho SVG ocupar toda a área disponível */
+
+.nfc-symbol svg {
+    width: 100%;
+    height: 100%;
+}
+
+
+/* Título dentro do cartão NFC */
+
+.reader-card h3 {
+    font-size: 23px;
+    font-weight: 700;
+
+    margin-bottom: 11px;
+}
+
+
+/* Texto descritivo dentro do cartão */
+
+.reader-card > p {
+    color: var(--muted);
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   11. RODAPÉ DO CARTÃO NFC
+   Texto decorativo abaixo das informações do leitor.
+========================================================= */
+
+.reader-footer {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 33px;
+
+    color: var(--marsala);
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+
+/* Linhas decorativas laterais */
+
+.reader-line {
+    width: 30px;
+    height: 1px;
+
+    background: #dfcbd2;
+}
+
+
+/* =========================================================
+   12. CAMPO DE CAPTURA NFC
+   Mantém o campo invisível caso seja utilizado
+   no HTML para receber a leitura do dispositivo.
+========================================================= */
+
+#tagInput {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   13. AVISO DE SEGURANÇA
+   Texto informativo apresentado abaixo do cartão NFC.
+========================================================= */
+
+.security-note {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    margin-top: 28px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+
+/* Símbolo do aviso de segurança */
+
+.security-icon {
+    color: var(--marsala);
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   14. RODAPÉ DO SISTEMA
+   Identificação institucional da Viação Santo Ângelo
+   e do setor responsável pela aplicação.
+========================================================= */
+
+.footer {
+    min-height: 65px;
+
+    padding: 20px 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: var(--white);
+
+    border-top: 1px solid #eee9ec;
+
+    color: var(--muted);
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+}
+
+
+/* =========================================================
+   15. ANIMAÇÃO DE PULSAÇÃO
+   Cria um efeito suave ao redor do símbolo NFC.
+========================================================= */
+
+@keyframes pulse {
+
+    /* Estado inicial e final da animação */
+
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(100, 30, 50, 0.08);
+    }
+
+    /* Expansão do círculo */
+
+    50% {
+        box-shadow: 0 0 0 15px rgba(100, 30, 50, 0);
+    }
+}
+
+
+/* =========================================================
+   16. RESPONSIVIDADE
+   Ajustes para tablets e celulares.
+   São aplicados quando a largura da tela é de até 650px.
+========================================================= */
+
+@media (max-width: 650px) {
+
+    /* Ajusta o cabeçalho em telas menores */
+
+    .topbar {
+        height: auto;
+        min-height: 85px;
+
+        padding: 15px 20px;
+    }
+
+
+    /* Reduz o tamanho da identificação visual */
+
+    .brand-logo {
+        width: 47px;
+        height: 47px;
+
+        font-size: 16px;
+    }
+
+
+    /* Reduz o título do sistema */
+
+    .brand-info h1 {
+        font-size: 16px;
+    }
+
+
+    /* Reduz o texto secundário */
+
+    .brand-info span {
+        font-size: 11px;
+    }
+
+
+    /* Deixa o indicador de status compacto */
+
+    .system-status {
+        font-size: 0;
+
+        padding: 12px;
+    }
+
+
+    /* Ajusta o espaçamento do conteúdo */
+
+    .main-content {
+        padding: 45px 18px;
+    }
+
+
+    /* Reduz o espaço abaixo do título */
+
+    .welcome {
+        margin-bottom: 30px;
+    }
+
+
+    /* Ajusta o texto de apresentação */
+
+    .welcome p {
+        font-size: 14px;
+    }
+
+
+    /* Reduz a altura e o espaçamento do cartão NFC */
+
+    .reader-card {
+        min-height: 350px;
+
+        padding: 35px 22px;
+    }
+
+
+    /* Ajusta o rodapé para telas menores */
+
+    .footer {
+        gap: 10px;
+
+        font-size: 8px;
+
+        letter-spacing: 0.7px;
+    }
+}
+
+
+/* =========================================================
+   17. CONTROLE DE EXIBIÇÃO DAS TELAS
+   O atributo hidden é utilizado pelo JavaScript
+   para alternar entre a tela inicial e os restaurantes.
+
+   O !important impede que outras regras CSS
+   façam uma tela oculta aparecer indevidamente.
+========================================================= */
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================================
+   18. BOTÃO SAIR
+   Utilizado para encerrar a sessão do restaurante
+   e retornar à tela inicial de identificação NFC.
+========================================================= */
+
+.btn-sair {
+
+    /* Alinhamento do símbolo e do texto */
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+
+    /* Espaçamento interno do botão */
+
+    padding: 10px 20px;
+
+
+    /* Cores e aparência */
+
+    background: var(--marsala);
+    color: var(--white);
+
+    border: none;
+
+    border-radius: 8px;
+
+
+    /* Formatação do texto */
+
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    font-size: 14px;
+    font-weight: 600;
+
+
+    /* Comportamento e efeitos visuais */
+
+    cursor: pointer;
+
+    box-shadow: 0 3px 8px rgba(100, 30, 50, 0.18);
+
+    transition: all 0.2s ease;
+}
+
+
+/* =========================================================
+   19. EFEITO HOVER DO BOTÃO SAIR
+   Altera a cor e eleva levemente o botão
+   quando o usuário passa o mouse sobre ele.
+========================================================= */
+
+.btn-sair:hover {
+
+    background: #7d2942;
+
+    box-shadow: 0 5px 12px rgba(100, 30, 50, 0.25);
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   20. EFEITO DE CLIQUE DO BOTÃO SAIR
+   Retorna o botão à posição original ao clicar.
+========================================================= */
+
+.btn-sair:active {
+
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   21. SÍMBOLO DO BOTÃO SAIR
+   Formata a seta que aparece antes do texto "Sair".
+   Utiliza Arial para melhorar a compatibilidade.
+========================================================= */
+
+.btn-sair span {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 20px;
+    font-weight: 700;
+
+    line-height: 1;
+}
+
+
+/* =========================================================
+   22. AJUSTES DO BOTÃO SAIR PARA CELULARES
+   Reduz o tamanho do botão e da seta em telas menores.
+========================================================= */
+
+@media (max-width: 650px) {
+
+    .btn-sair {
+
+        padding: 9px 13px;
+
+        gap: 6px;
+
+        font-size: 12px;
+    }
+
+
+    .btn-sair span {
+
+        font-size: 18px;
+    }
+
+}
+
+
+/* =========================================================
+   23. INDICADORES DE SITUAÇÃO DO FUNCIONÁRIO
+   Exibe um símbolo ao lado do nome conforme a situação.
+========================================================= */
+
+/* Organização do nome e do indicador */
+
+.reader-card h3.funcionario-ativo,
+.reader-card h3.funcionario-inativo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+/* Check verde para funcionário ativo */
+
+.reader-card h3.funcionario-ativo::after {
+    content: "✓";
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 21px;
+    height: 21px;
+
+    background: #e8f5ed;
+    color: #238653;
+
+    border-radius: 50%;
+
+    font-size: 14px;
+    font-weight: 800;
+}
+
+/* Símbolo vermelho para funcionário inativo */
+
+.reader-card h3.funcionario-inativo::after {
+    content: "×";
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 21px;
+    height: 21px;
+
+    background: #fbeaec;
+    color: #c03945;
+
+    border-radius: 50%;
+
+    font-size: 17px;
+    font-weight: 800;
+}
+
+/* Destaque da situação do funcionário */
+
+.reader-card p.funcionario-status-ativo {
+    color: #238653;
+    font-weight: 600;
+}
+
+.reader-card p.funcionario-status-inativo {
+    color: #c03945;
+    font-weight: 600;
+}
+
+.reader-card p.funcionario-status-alerta {
+    color: #b7791f;
+    font-weight: 600;
+}
+

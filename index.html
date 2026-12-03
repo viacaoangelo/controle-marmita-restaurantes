@@ -1,0 +1,442 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <!-- Configurações básicas do documento -->
+    <meta charset="UTF-8">
+
+    <!-- Adaptação para computadores, tablets e celulares -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Cor do navegador em dispositivos compatíveis -->
+    <meta name="theme-color" content="#641e32">
+
+    <!-- Título da aplicação -->
+    <title>Controle de Marmitas | VSA</title>
+
+    <!-- Arquivo de estilos visuais -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- =====================================================
+         ESTRUTURA PRINCIPAL DA APLICAÇÃO
+    ====================================================== -->
+
+    <main class="app">
+
+
+        <!-- =================================================
+             CABEÇALHO DO SISTEMA
+             Contém a identificação da VSA, o status e o botão
+             para encerrar a sessão do restaurante.
+        ================================================== -->
+
+        <header class="topbar">
+
+            <!-- Identidade visual da empresa -->
+            <div class="brand">
+
+                <div class="brand-logo">
+                    VSA
+                </div>
+
+                <div class="brand-info">
+
+                    <h1>Controle de Marmitas</h1>
+
+                    <span>Sistema de identificação NFC</span>
+
+                </div>
+
+            </div>
+
+            <!-- Indicador de disponibilidade do sistema -->
+            <div id="systemStatus" class="system-status">
+
+                <span class="status-dot"></span>
+
+                Sistema disponível
+
+            </div>
+
+            <!-- Botão para sair da sessão do restaurante -->
+            <button
+                id="btnSair"
+                class="btn-sair"
+                onclick="encerrarSessao()"
+                hidden>
+
+                <span>⎋</span> Sair
+
+            </button>
+
+        </header>
+
+
+        <!-- =====================================================
+             TELA INICIAL
+             Aparece quando o sistema é aberto ou quando o
+             usuário encerra a sessão de um restaurante.
+        ====================================================== -->
+
+        <section id="telaInicial" class="main-content">
+
+            <!-- Apresentação e orientação inicial -->
+            <div class="welcome">
+
+                <span class="welcome-label">
+                    BEM-VINDO
+                </span>
+
+                <h2>Identificação do restaurante</h2>
+
+                <p>
+                    Para iniciar o atendimento, aproxime a TAG
+                    exclusiva do restaurante no leitor.
+                </p>
+
+            </div>
+
+
+            <!-- Cartão de leitura NFC do restaurante -->
+            <section class="reader-card">
+
+                <!-- Animação visual do leitor -->
+                <div class="reader-animation">
+
+                    <div class="reader-circle">
+
+                        <div class="nfc-symbol">
+
+                            <!-- Símbolo NFC em SVG -->
+                            <svg viewBox="0 0 64 64" fill="none">
+
+                                <path
+                                    d="M20 22C14 28 14 36 20 42"
+                                    stroke="currentColor"
+                                    stroke-width="3"
+                                    stroke-linecap="round"
+                                />
+
+                                <path
+                                    d="M28 16C19 25 19 39 28 48"
+                                    stroke="currentColor"
+                                    stroke-width="3"
+                                    stroke-linecap="round"
+                                />
+
+                                <path
+                                    d="M36 10C24 22 24 42 36 54"
+                                    stroke="currentColor"
+                                    stroke-width="3"
+                                    stroke-linecap="round"
+                                />
+
+                                <path
+                                    d="M44 22C50 28 50 36 44 42"
+                                    stroke="currentColor"
+                                    stroke-width="3"
+                                    stroke-linecap="round"
+                                />
+
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Mensagem atualizada pelo JavaScript -->
+                <h3>Aguardando leitura</h3>
+
+                <p id="status">
+                    Aproxime a TAG de identificação do restaurante
+                </p>
+
+                <!-- Indicador de funcionamento do leitor -->
+                <div class="reader-footer">
+
+                    <span class="reader-line"></span>
+
+                    <span>LEITOR NFC ATIVO</span>
+
+                    <span class="reader-line"></span>
+
+                </div>
+
+            </section>
+
+
+            <!-- Aviso de segurança -->
+            <div class="security-note">
+
+                <span class="security-icon">◆</span>
+
+                <span>
+                    Ambiente de acesso restrito e controlado
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             TELA DO RESTAURANTE JACOMITE
+
+             Aparece quando a TAG exclusiva do Jacomite
+             é reconhecida pelo sistema.
+
+             Os elementos funcionarioNomeJacomite e
+             funcionarioSituacaoJacomite serão atualizados
+             pelo JavaScript após a consulta ao Apps Script.
+        ====================================================== -->
+
+        <section
+            id="telaJacomite"
+            class="main-content"
+            hidden>
+
+
+            <!-- Identificação do restaurante -->
+            <div class="welcome">
+
+                <span class="welcome-label">
+                    RESTAURANTE
+                </span>
+
+                <h2>Jacomite</h2>
+
+                <p>
+                    Controle de retirada de marmitas
+                </p>
+
+            </div>
+
+
+            <!-- Cartão de identificação NFC do funcionário -->
+            <section class="reader-card">
+
+
+                <!-- Animação visual do leitor -->
+                <div class="reader-animation">
+
+                    <div class="reader-circle">
+
+                        <div class="nfc-symbol">
+
+                            <svg viewBox="0 0 64 64" fill="none">
+
+                                <path
+                                    d="M20 22C14 28 14 36 20 42"
+                                    stroke="currentColor"
+                                    stroke-width="3"
+                                    stroke-linecap="round"
+                                />
+
+                                <path
+                                    d="M28 16C19 25 19 39 28 48"
+                                    stroke="currentColor"
+                                    stroke-width="3"
+                                    stroke-linecap="round"
+                                />
+
+                                <path
+                                    d="M36 10C24 22 24 42 36 54"
+                                    stroke="currentColor"
+                                    stroke-width="3"
+                                    stroke-linecap="round"
+                                />
+
+                                <path
+                                    d="M44 22C50 28 50 36 44 42"
+                                    stroke="currentColor"
+                                    stroke-width="3"
+                                    stroke-linecap="round"
+                                />
+
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Nome do funcionário identificado -->
+                <h3 id="funcionarioNomeJacomite">
+                    Aguardando identificação
+                </h3>
+
+
+                <!-- Situação e mensagens da identificação -->
+                <p id="funcionarioSituacaoJacomite">
+                    Aproxime sua TAG de identificação
+                    para registrar a retirada da marmita.
+                </p>
+
+
+                <!-- Indicador de funcionamento do leitor -->
+                <div class="reader-footer">
+
+                    <span class="reader-line"></span>
+
+                    <span>LEITOR NFC ATIVO</span>
+
+                    <span class="reader-line"></span>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- =====================================================
+             TELA DO RESTAURANTE GOTTARDIS
+
+             Aparece quando a TAG exclusiva do Gottardis
+             é reconhecida pelo sistema.
+
+             Os elementos funcionarioNomeGottardis e
+             funcionarioSituacaoGottardis serão atualizados
+             pelo JavaScript após a consulta ao Apps Script.
+        ====================================================== -->
+
+        <section
+            id="telaGottardis"
+            class="main-content"
+            hidden>
+
+
+            <!-- Identificação do restaurante -->
+            <div class="welcome">
+
+                <span class="welcome-label">
+                    RESTAURANTE
+                </span>
+
+                <h2>Gottardis</h2>
+
+                <p>
+                    Controle de retirada de marmitas
+                </p>
+
+            </div>
+
+
+            <!-- Cartão de identificação NFC do funcionário -->
+            <section class="reader-card">
+
+
+                <!-- Animação visual do leitor -->
+                <div class="reader-animation">
+
+                    <div class="reader-circle">
+
+                        <div class="nfc-symbol">
+
+                            <svg viewBox="0 0 64 64" fill="none">
+
+                                <path
+                                    d="M20 22C14 28 14 36 20 42"
+                                    stroke="currentColor"
+                                    stroke-width="3"
+                                    stroke-linecap="round"
+                                />
+
+                                <path
+                                    d="M28 16C19 25 19 39 28 48"
+                                    stroke="currentColor"
+                                    stroke-width="3"
+                                    stroke-linecap="round"
+                                />
+
+                                <path
+                                    d="M36 10C24 22 24 42 36 54"
+                                    stroke="currentColor"
+                                    stroke-width="3"
+                                    stroke-linecap="round"
+                                />
+
+                                <path
+                                    d="M44 22C50 28 50 36 44 42"
+                                    stroke="currentColor"
+                                    stroke-width="3"
+                                    stroke-linecap="round"
+                                />
+
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Nome do funcionário identificado -->
+                <h3 id="funcionarioNomeGottardis">
+                    Aguardando identificação
+                </h3>
+
+
+                <!-- Situação e mensagens da identificação -->
+                <p id="funcionarioSituacaoGottardis">
+                    Aproxime sua TAG de identificação
+                    para registrar a retirada da marmita.
+                </p>
+
+
+                <!-- Indicador de funcionamento do leitor -->
+                <div class="reader-footer">
+
+                    <span class="reader-line"></span>
+
+                    <span>LEITOR NFC ATIVO</span>
+
+                    <span class="reader-line"></span>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- =====================================================
+             RODAPÉ DO SISTEMA
+             Identificação institucional e setor responsável.
+        ====================================================== -->
+
+        <footer class="footer">
+
+            <span>VIAÇÃO SANTO ÂNGELO</span>
+
+            <span>TECNOLOGIA DA INFORMAÇÃO</span>
+
+        </footer>
+
+
+    </main>
+
+
+    <!-- =====================================================
+         ARQUIVO PRINCIPAL DE JAVASCRIPT
+
+         Contém as configurações, leitura NFC, navegação
+         entre restaurantes e comunicação com o Apps Script.
+    ====================================================== -->
+
+    <script src="config.js"></script>
+
+</body>
+
+</html>
