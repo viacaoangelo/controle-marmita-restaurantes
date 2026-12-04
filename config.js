@@ -34,7 +34,7 @@ const CONFIG = {
             tela: "telaJacomite"
         },
 
-        "0717162985": {
+        "0719778361": {
             id: "gottardis",
             nome: "Gottardis",
             ativo: true,
