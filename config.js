@@ -58,9 +58,11 @@ document.addEventListener("DOMContentLoaded", () => {
     // Variáveis de controle do leitor NFC
     let leitura = "";
     let temporizador = null;
+    let temporizadorRetorno = null;
 
     // Identifica qual restaurante está com a sessão aberta
     let sessaoAtiva = null;
+    let tagAtual = "";
 
     // Controle das consultas ao Apps Script
     let scriptConsulta = null;
@@ -68,7 +70,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Identifica se existe uma consulta em andamento
     let consultaEmAndamento = false;
-
 
     /*
      * ABRIR RESTAURANTE
@@ -126,6 +127,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Encerra a sessão atual
         sessaoAtiva = null;
+        tagAtual = "";
 
         // Limpa qualquer leitura incompleta
         leitura = "";
@@ -194,7 +196,9 @@ function atualizarCartao(resposta) {
     situacaoElemento.classList.remove(
         "funcionario-status-ativo",
         "funcionario-status-inativo",
-        "funcionario-status-alerta"
+        "funcionario-status-alerta",
+        "funcionario-status-processando",
+        "funcionario-status-registrado"
     );
 
     // Verifica se ocorreu algum erro na consulta
@@ -320,30 +324,76 @@ function atualizarCartao(resposta) {
     );
 }
 
+
+function programarRetornoCartao() {
+
+    clearTimeout(temporizadorRetorno);
+
+    temporizadorRetorno = setTimeout(() => {
+
+        // Não altera a tela se o restaurante foi fechado
+        if (!sessaoAtiva) return;
+
+        const sufixo =
+            sessaoAtiva.charAt(0).toUpperCase() +
+            sessaoAtiva.slice(1);
+
+        const nomeElemento = document.getElementById(
+            "funcionarioNome" + sufixo
+        );
+
+        const situacaoElemento = document.getElementById(
+            "funcionarioSituacao" + sufixo
+        );
+
+        // Restaura o card inicial
+        nomeElemento.textContent = "Aguardando identificação";
+
+        situacaoElemento.textContent =
+            "Aproxime sua TAG de identificação para consultar seus dados.";
+
+        // Remove as cores e indicadores do último funcionário
+        nomeElemento.classList.remove(
+            "funcionario-ativo",
+            "funcionario-inativo"
+        );
+
+        situacaoElemento.classList.remove(
+            "funcionario-status-ativo",
+            "funcionario-status-inativo",
+            "funcionario-status-alerta"
+        );
+
+        temporizadorRetorno = null;
+
+    }, 4000);
+}
+
+
     /*
      * RECEBER RESPOSTA
      * Função chamada pelo Apps Script através do JSONP.
      */
  
+
 window.receberFuncionario = async function (resposta) {
 
     clearTimeout(temporizadorConsulta);
+    temporizadorConsulta = null;
 
     if (scriptConsulta) {
         scriptConsulta.remove();
         scriptConsulta = null;
     }
 
-    // Mantém a validação inicial
     atualizarCartao(resposta);
 
-    // Só registra se o funcionário estiver ativo e liberado
     if (
         resposta &&
         resposta.sucesso &&
         resposta.encontrado &&
         resposta.funcionario &&
-        resposta.funcionario.situacao.trim().toUpperCase() === "ATIVO" &&
+        String(resposta.funcionario.situacao || "").trim().toUpperCase() === "ATIVO" &&
         resposta.consumo &&
         !resposta.consumo.bloqueado
     ) {
@@ -361,159 +411,189 @@ window.receberFuncionario = async function (resposta) {
             situacaoElemento.textContent =
                 "Registrando retirada... Aguarde.";
 
-            // Usa a TAG que foi lida pelo NFC
+            situacaoElemento.classList.remove(
+                "funcionario-status-ativo",
+                "funcionario-status-alerta",
+                "funcionario-status-registrado"
+            );
+
+            situacaoElemento.classList.add(
+                "funcionario-status-processando"
+            );
+
+            // Registra o consumo usando a TAG lida pelo NFC
             const resultado = await registrarConsumoAPI(
-                tag,
+                tagAtual,
                 sessaoAtiva
             );
 
-            if (resultado.sucesso) {
+if (resultado.sucesso) {
 
-                situacaoElemento.textContent =
-                    "Retirada registrada com sucesso!";
+    situacaoElemento.textContent =
+        "Retirada registrada com sucesso!";
 
-                situacaoElemento.classList.remove(
-                    "funcionario-status-alerta"
-                );
+    situacaoElemento.classList.remove(
+        "funcionario-status-alerta",
+        "funcionario-status-processando",
+        "funcionario-status-ativo"
+    );
 
-                situacaoElemento.classList.add(
-                    "funcionario-status-ativo"
-                );
+        situacaoElemento.classList.add(
+            "funcionario-status-registrado"
+    );
 
-            } else {
+        } else {
 
-                situacaoElemento.textContent =
-                    resultado.mensagem ||
-                    "Não foi possível registrar a retirada.";
+        situacaoElemento.textContent =
+            resultado.mensagem ||
+            "Não foi possível registrar a retirada.";
 
-                situacaoElemento.classList.add(
-                    "funcionario-status-alerta"
-                );
-            }
+        situacaoElemento.classList.remove(
+            "funcionario-status-processando"
+    );
+
+        situacaoElemento.classList.add(
+            "funcionario-status-alerta"
+        );
+    }
 
         } catch (erro) {
 
             console.error("Erro ao registrar consumo:", erro);
 
-            const sufixo =
-                sessaoAtiva.charAt(0).toUpperCase() +
-                sessaoAtiva.slice(1);
+            if (sessaoAtiva) {
+                const sufixo =
+                    sessaoAtiva.charAt(0).toUpperCase() +
+                    sessaoAtiva.slice(1);
 
-            const situacaoElemento = document.getElementById(
-                "funcionarioSituacao" + sufixo
-            );
+                const situacaoElemento = document.getElementById(
+                    "funcionarioSituacao" + sufixo
+                );
 
-            situacaoElemento.textContent =
-                "Erro na comunicação ao registrar a retirada.";
+                situacaoElemento.textContent =
+                    "Erro na comunicação ao registrar a retirada.";
 
-            situacaoElemento.classList.add(
-                "funcionario-status-alerta"
-            );
+                situacaoElemento.classList.add(
+                    "funcionario-status-alerta"
+                );
+            }
         }
     }
 
     consultaEmAndamento = false;
 
+    programarRetornoCartao();
+
     console.log("Leitor pronto para a próxima TAG.");
 };
-
-
-
     /*
      * CONSULTAR FUNCIONÁRIO
      * Envia a TAG ao Apps Script e recebe nome e situação.
      */
-    function consultarFuncionario(tag) {
+    
 
-        // Só permite consultas dentro de uma sessão ativa
-        if (!sessaoAtiva) return;
+function consultarFuncionario(tag) {
 
-        // Evita iniciar duas consultas simultaneamente
-        if (consultaEmAndamento) {
-            console.warn("Consulta anterior ainda em andamento.");
-            return;
+    // Só permite consultas dentro de uma sessão ativa
+    if (!sessaoAtiva) return;
+
+    // Evita iniciar duas consultas simultaneamente
+    if (consultaEmAndamento) {
+        console.warn("Consulta anterior ainda em andamento.");
+        return;
+    }
+
+    // Cancela o retorno anterior ao card
+    clearTimeout(temporizadorRetorno);
+    temporizadorRetorno = null;
+
+    // Bloqueia novas consultas e armazena a TAG lida
+    consultaEmAndamento = true;
+    tagAtual = String(tag || "").trim();
+
+    // Identifica os elementos da tela atual
+    const sufixo =
+        sessaoAtiva.charAt(0).toUpperCase() +
+        sessaoAtiva.slice(1);
+
+    const nomeElemento = document.getElementById(
+        "funcionarioNome" + sufixo
+    );
+
+    const situacaoElemento = document.getElementById(
+        "funcionarioSituacao" + sufixo
+    );
+
+    // Informa que a consulta está sendo realizada
+    nomeElemento.textContent = "Consultando...";
+    situacaoElemento.textContent = "Aguarde um instante.";
+
+    // Monta o endereço da consulta
+    const url =
+        CONFIG.api.url +
+        "?acao=buscarFuncionario" +
+        "&tag=" + encodeURIComponent(tagAtual) +
+        "&callback=receberFuncionario";
+
+    // Cria o script que receberá a resposta JSONP
+    scriptConsulta = document.createElement("script");
+    scriptConsulta.src = url;
+
+    // Trata erros de carregamento do Apps Script
+    scriptConsulta.onerror = function () {
+
+        if (!consultaEmAndamento) return;
+
+        clearTimeout(temporizadorConsulta);
+        temporizadorConsulta = null;
+
+        if (scriptConsulta) {
+            scriptConsulta.remove();
+            scriptConsulta = null;
         }
 
-        // Bloqueia novas consultas enquanto esta estiver em andamento
-        consultaEmAndamento = true;
+        atualizarCartao({
+            sucesso: false
+        });
 
-        // Identifica os elementos da tela atual
-        const sufixo =
-            sessaoAtiva.charAt(0).toUpperCase() +
-            sessaoAtiva.slice(1);
+        consultaEmAndamento = false;
+        tagAtual = "";
 
-        const nomeElemento = document.getElementById(
-            "funcionarioNome" + sufixo
-        );
+        programarRetornoCartao();
 
-        const situacaoElemento = document.getElementById(
-            "funcionarioSituacao" + sufixo
-        );
+        console.error("Erro ao consultar funcionário.");
+    };
 
-        // Informa que a consulta está sendo realizada
-        nomeElemento.textContent = "Consultando...";
+    // Adiciona o script à página
+    document.body.appendChild(scriptConsulta);
 
-        situacaoElemento.textContent = "Aguarde um instante.";
+    // Tempo limite de 10 segundos para a consulta
+    temporizadorConsulta = setTimeout(() => {
 
-        // Monta o endereço da consulta
-        const url =
-            CONFIG.api.url +
-            "?acao=buscarFuncionario" +
-            "&tag=" + encodeURIComponent(tag) +
-            "&callback=receberFuncionario";
+        if (!consultaEmAndamento) return;
 
-        // Cria o script que receberá a resposta JSONP
-        scriptConsulta = document.createElement("script");
+        if (scriptConsulta) {
+            scriptConsulta.remove();
+            scriptConsulta = null;
+        }
 
-        scriptConsulta.src = url;
+        temporizadorConsulta = null;
 
-        // Trata erros de carregamento do Apps Script
-        scriptConsulta.onerror = function () {
+        atualizarCartao({
+            sucesso: false
+        });
 
-            clearTimeout(temporizadorConsulta);
+        consultaEmAndamento = false;
+        tagAtual = "";
 
-            if (scriptConsulta) {
-                scriptConsulta.remove();
-                scriptConsulta = null;
-            }
+        programarRetornoCartao();
 
-            // Exibe mensagem de erro
-            atualizarCartao({
-                sucesso: false
-            });
+        console.warn("Tempo limite da consulta atingido.");
 
-            // Libera o leitor para uma nova tentativa
-            consultaEmAndamento = false;
+    }, 10000);
+}
 
-            console.error("Erro ao consultar funcionário.");
-        };
 
-        // Adiciona o script à página e inicia a consulta
-        document.body.appendChild(scriptConsulta);
-
-        /*
-         * TEMPO LIMITE DA CONSULTA
-         * Se o Apps Script não responder em 10 segundos,
-         * a tela apresenta erro e libera o leitor novamente.
-         */
-        temporizadorConsulta = setTimeout(() => {
-
-            if (scriptConsulta) {
-                scriptConsulta.remove();
-                scriptConsulta = null;
-            }
-
-            atualizarCartao({
-                sucesso: false
-            });
-
-            // Libera o leitor após o tempo limite
-            consultaEmAndamento = false;
-
-            console.warn("Tempo limite da consulta atingido.");
-
-        }, 10000);
-    }
 
 
     // Disponibiliza a função para testes pelo console do navegador
@@ -601,13 +681,6 @@ window.receberFuncionario = async function (resposta) {
     });
 
 });
-function atualizarCartao(resposta) {
-
-    // Todo o código que você já tem aqui
-
-}
-
-
 // NOVA FUNÇÃO — REGISTRO DE CONSUMO
 async function registrarConsumoAPI(tag, restaurante) {
 

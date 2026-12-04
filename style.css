@@ -820,3 +820,87 @@ body {
     font-weight: 600;
 }
 
+/* =========================================================
+   24. INDICADORES DE PROCESSAMENTO E REGISTRO
+========================================================= */
+
+/* Mensagem de processamento */
+.reader-card p.funcionario-status-processando {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    color: var(--marsala);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+/* Ícone de lupa durante o processamento */
+.reader-card p.funcionario-status-processando::before {
+    content: "🔍";
+    font-size: 25px;
+
+    animation: lupa-pulsar 1s infinite ease-in-out;
+}
+
+/* Mensagem de registro concluído */
+.reader-card p.funcionario-status-registrado {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    color: var(--green);
+    font-size: 20px;
+    font-weight: 750;
+}
+
+/* Check verde após o registro */
+.reader-card p.funcionario-status-registrado::before {
+    content: "✓";
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 27px;
+    height: 27px;
+
+    background: #e8f5ed;
+    color: var(--green);
+
+    border-radius: 50%;
+
+    font-size: 19px;
+    font-weight: 900;
+}
+
+/* Animação da lupa */
+@keyframes lupa-pulsar {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.15);
+        opacity: 0.55;
+    }
+}
+/* Logo da Viação Santo Ângelo */
+.brand-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    overflow: visible;
+}
+
+.brand-logo img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+
